@@ -1,0 +1,3393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Subsel Tech Solutions</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- BoxIcons CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <!-- Original site CSS (styles, navbar, etc.) -->
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/animate.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/owl.carousel.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/owl.theme.default.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/magnific-popup.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/odometer.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/nice-select.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/meanmenu.min.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/style.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/dark.css" />
+  <link rel="stylesheet" href="https://www.subseltechsolution.com/css/responsive.css" />
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="icon" type="image/png" href="https://www.subseltechsolution.com/img/subselLogo.png" />
+  <style>
+    <style>
+      /* ===================================================================
+         Design tokens (the Tailwind theme, as CSS custom properties)
+         =================================================================== */
+      :root {
+        --brand-50: #EAF6F9;
+        --brand-100: #D3EEF5;
+        --brand-200: #A9DCE9;
+        --brand-400: #4BACC6;
+        --brand-600: #227D96;
+        --brand-900: #0F4C5C;
+
+        --accent-50: #FFF8E6;
+        --accent-400: #FFC000;
+        --accent-600: #E6A800;
+        --accent-900: #4A3300;
+
+        --neutral-50: #FAFAFA;
+        --neutral-100: #F2F2F2;
+        --neutral-200: #E5E5E5;
+        --neutral-300: #D4D4D4;
+        --neutral-400: #A3A3A3;
+        --neutral-700: #404040;
+        --neutral-900: #2B3440;
+
+        --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+          0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
+
+      /* Needed so the conic-gradient border can actually animate its angle */
+      @property --angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+
+      /* ---------- Reset ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        color: var(--neutral-900);
+        background: #fff;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      ul {
+        list-style: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent-400);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      /* ---------- Icons (lucide) ---------- */
+      .ic {
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      .ic-14 { width: 14px; height: 14px; }
+      .ic-16 { width: 16px; height: 16px; }
+      .ic-18 { width: 18px; height: 18px; }
+      .ic-24 { width: 24px; height: 24px; }
+      .ic-28 { width: 28px; height: 28px; stroke-width: 1.5; }
+
+      /* ---------- Buttons ---------- */
+      .btn-accent {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 0.5rem;
+        background: var(--accent-400);
+        color: var(--accent-900);
+        font-weight: 500;
+        padding: 0.75rem 1.5rem;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .btn-accent:hover {
+        background: var(--accent-600);
+        color: #fff;
+      }
+      .btn-accent--sm {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      /* ===================================================================
+         Products hero
+         =================================================================== */
+      .products-hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--neutral-50);
+        padding-block: 6rem;
+      }
+      .hero-blob {
+        pointer-events: none;
+        position: absolute;
+        height: 20rem;
+        width: 20rem;
+        border-radius: 9999px;
+        filter: blur(64px);
+      }
+      .hero-blob--brand {
+        left: -6rem;
+        top: -6rem;
+        background: rgb(75 172 198 / 0.25);
+      }
+      .hero-blob--accent {
+        right: -6rem;
+        bottom: -6rem;
+        background: rgb(255 192 0 / 0.25);
+      }
+
+      /* Floating cloud badges — each keeps its own amplitude/duration/delay */
+      .hero-cloud {
+        pointer-events: none;
+        position: absolute;
+        display: none;
+        animation: cloud-float var(--dur) ease-in-out var(--delay) infinite;
+      }
+      @keyframes cloud-float {
+        0%,
+        100% { transform: translateY(0); }
+        50% { transform: translateY(var(--shift)); }
+      }
+      @media (min-width: 768px) {
+        .hero-cloud[data-bp="md"] { display: block; }
+      }
+      @media (min-width: 1024px) {
+        .hero-cloud[data-bp="lg"] { display: block; }
+      }
+
+      .hero-inner {
+        position: relative;
+        max-width: 56rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+        text-align: center;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        color: var(--brand-600);
+        animation: rise 0.5s ease-out both;
+      }
+      .hero-eyebrow .rule {
+        display: block;
+        height: 1px;
+        width: 1.5rem;
+        background: var(--brand-600);
+      }
+      .hero-title {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: 0.5rem;
+        font-size: 2.25rem;
+        line-height: 1.15;
+        font-weight: 700;
+        color: var(--neutral-900);
+      }
+      @media (min-width: 768px) {
+        .hero-title { font-size: 3rem; }
+      }
+      .hero-title span {
+        animation: rise-word 0.4s ease-out both;
+        animation-delay: var(--d);
+      }
+      .hero-title .accent {
+        color: var(--brand-600);
+      }
+      .hero-copy {
+        margin-inline: auto;
+        margin-top: 1.5rem;
+        max-width: 42rem;
+        color: var(--neutral-700);
+        animation: rise 0.5s ease-out 0.4s both;
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes rise-word {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ===================================================================
+         Product grid — tilt cards with spinning conic border
+         =================================================================== */
+      .products-section {
+        background: #fff;
+        padding-block: 6rem;
+      }
+      .container {
+        width: 100%;
+        max-width: 72rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+      .products-grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      /* stagger: each item reveals 0.1s after the previous one */
+      /* Cards slide in from the left as they scroll into view, and retreat
+         back to the left if scrolled out of view (repeatable, not once). */
+      .products-grid > .grid-item {
+        opacity: 0;
+        transform: translateX(-64px);
+        transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+        transition-delay: var(--d);
+      }
+      .products-grid.in-view > .grid-item {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .tilt-border {
+        height: 100%;
+        border-radius: 0.75rem;
+        padding: 2px;
+        perspective: 700px;
+        background: conic-gradient(
+          from var(--angle),
+          var(--brand-400),
+          var(--accent-400),
+          var(--brand-400)
+        );
+        animation: border-spin 4s linear infinite;
+      }
+      @keyframes border-spin {
+        to { --angle: 360deg; }
+      }
+      /* Fallback for browsers without @property: a static gradient ring */
+      @supports not (background: conic-gradient(from var(--angle), red, blue)) {
+        .tilt-border {
+          background: linear-gradient(135deg, var(--brand-400), var(--accent-400));
+          animation: none;
+        }
+      }
+
+      .tilt-card {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        border-radius: 10px;
+        border: 1px solid var(--neutral-300);
+        background: #fff;
+        padding: 1.5rem;
+        transform-style: preserve-3d;
+        transition: transform 0.15s ease-out;
+      }
+      .tilt-card__rule {
+        height: 0.25rem;
+        width: 2.5rem;
+        border-radius: 9999px;
+        background: var(--accent-400);
+      }
+      .tilt-card__name {
+        margin-top: 1rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+      }
+      .tilt-card__desc {
+        margin-top: 0.5rem;
+        flex: 1;
+        font-size: 0.875rem;
+        color: var(--neutral-700);
+      }
+      .tilt-card__tags {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tag {
+        border-radius: 9999px;
+        background: var(--brand-50);
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--brand-600);
+      }
+
+      /* ===================================================================
+         CTA banner
+         =================================================================== */
+      .cta-banner-section {
+        background: var(--neutral-50);
+        padding-block: 4rem;
+      }
+      .cta-banner {
+        max-width: 56rem;
+        margin-inline: auto;
+        border-radius: 1rem;
+        background: linear-gradient(
+          to bottom right,
+          var(--brand-400),
+          var(--accent-400)
+        );
+        padding: 3rem 2rem;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(24px) scale(1.08);
+        transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+      }
+      .cta-banner.in-view {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .cta-banner h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      @media (min-width: 768px) {
+        .cta-banner h2 { font-size: 1.875rem; }
+      }
+      .cta-banner p {
+        margin-top: 0.75rem;
+        color: rgb(255 255 255 / 0.9);
+      }
+      .cta-banner a {
+        margin-top: 1.5rem;
+        display: inline-block;
+        border-radius: 0.5rem;
+        background: var(--accent-400);
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        color: var(--accent-900);
+        transition: background-color 0.2s ease, color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .cta-banner a:hover {
+        background: var(--accent-600);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+
+
+      /* ---------- Section eyebrow + generic scroll reveal ---------- */
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        color: var(--brand-600);
+      }
+      .eyebrow--center { justify-content: center; }
+      .eyebrow--light { color: var(--brand-400); }
+      .eyebrow .rule {
+        display: block;
+        height: 1px;
+        width: 1.5rem;
+        background: currentColor;
+      }
+
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(28px) scale(1.05);
+        transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+      }
+      [data-reveal].in-view {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* ===================================================================
+         Product tabs (ProductTabs.tsx)
+         =================================================================== */
+.tabs-section {
+  background: var(--neutral-900);
+  padding-block: 4rem;
+}
+
+.tabs-heading {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.tabs-heading h2 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .tabs-heading h2 {
+    font-size: 2.25rem;
+  }
+}
+
+.tabs-layout {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .tabs-layout {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+/* Sidebar */
+.tabs-sidebar {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.75rem;
+  backdrop-filter: blur(12px);
+}
+
+/* the sliding highlight that mirrors framer-motion's shared layoutId */
+.tabs-sidebar__indicator {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: 0;
+  height: 0;
+  border-radius: 0.5rem;
+  background: rgb(34 125 150 / 0.85);
+  box-shadow: 0 10px 20px -5px rgb(75 172 198 / 0.4);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--y, 0px));
+  transition: transform 0.4s var(--spring), height 0.4s var(--spring),
+    opacity 0.2s ease;
+  will-change: transform, height;
+}
+
+.tabs-sidebar__indicator.is-ready {
+  opacity: 1;
+}
+
+/* The active button lifts on hover — the shared highlight lifts with it,
+   the way framer's layoutId background did (it lived inside the button). */
+.tabs-sidebar.is-lifting .tabs-sidebar__indicator {
+  transform: translateY(calc(var(--y, 0px) - 3px)) scale(1.02);
+}
+
+/* Scroll-linked zoom. JS writes --z (scale) and --ty (parallax shift): the box
+   zooms in and lifts as it nears the centre of the viewport, and zooms back out
+   as it leaves. No blur and no fade — the text has to stay legible the whole
+   way through. */
+.tabs-panel {
+  transform: translateY(var(--ty, 0px)) scale(var(--z, 1));
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden; /* keeps text crisp while scaled */
+  /* depth cues that scale with proximity — these don't touch the text */
+  border-color: rgba(255, 255, 255, calc(0.08 + 0.18 * var(--p, 0)));
+  box-shadow: 0 calc(10px + 30px * var(--p, 0))
+      calc(20px + 50px * var(--p, 0)) rgba(0, 0, 0, calc(0.15 + 0.25 * var(--p, 0))),
+    0 0 calc(40px * var(--p, 0)) rgba(75, 172, 198, calc(0.25 * var(--p, 0)));
+}
+
+
+
+/* Panel matches the sidebar's height on desktop (grid stretch), so switching
+   tabs never resizes the section. */
+@media (max-width: 767px) {
+  .tabs-panel {
+    min-height: 0;
+  }
+}
+
+.tab-btn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--neutral-300);
+  background: transparent;
+  opacity: 0;
+  translate: -32px 0;
+  transition-property: opacity, translate, background-color, transform, color;
+  transition-duration: 2.8s, 2.8s, 0.2s, 0.35s, 0.2s;
+  transition-timing-function: var(--ease-out), var(--ease-out), ease, var(--spring), ease;
+  transition-delay: var(--d), var(--d), 0s, 0s, 0s;
+}
+
+/* Reveal: each tab slides in from the left and settles into place,
+   individually, as it's scrolled into view — and reverses (slides back
+   left) if scrolled back out of view, since this is a transition, not a
+   one-shot animation. */
+.tab-btn.in-view {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.tab-btn:hover {
+  background: rgb(255 255 255 / 0.05);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.tab-btn:active {
+  transform: scale(0.98);
+}
+
+.tab-btn.is-active,
+.tab-btn.is-active .tab-btn__arrow {
+  color: #fff;
+}
+
+/* Safety net: whichever tab the user has selected must never disappear,
+   even if the scroll-reveal toggle would otherwise hide it. */
+.tab-btn.is-active {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+}
+
+.tab-btn__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: var(--brand-400);
+  transition: background-color 0.35s var(--spring), width 0.35s var(--spring);
+}
+
+.tab-btn.is-active .tab-btn__bar {
+  width: 4px;
+  background: var(--accent-400);
+}
+
+.tab-btn__arrow,
+.tab-btn__label {
+  position: relative;
+  z-index: 10;
+}
+
+/* Content panel */
+.tabs-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease;
+}
+
+.tabs-panel:hover {
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+@media (min-width: 768px) {
+  .tabs-panel {
+    padding: 2rem;
+  }
+}
+
+.panel-inner {
+  position: relative;
+  animation: panel-in 0.35s var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.panel-shine {
+  position: absolute;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgb(255 255 255 / 0.35),
+    transparent
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  animation: shine 0.9s ease-in-out 0.15s both;
+}
+
+@keyframes shine {
+  from {
+    left: -120%;
+  }
+  to {
+    left: 150%;
+  }
+}
+
+.panel-icon {
+  display: flex;
+  height: 4rem;
+  width: 4rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgb(75 172 198 / 0.6);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--brand-400);
+  backdrop-filter: blur(4px);
+  animation: icon-in 0.5s var(--spring) both;
+}
+
+.panel-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.5;
+}
+
+@keyframes icon-in {
+  from {
+    transform: scale(0) rotate(-15deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.panel-title {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .panel-title {
+    font-size: 1.875rem;
+  }
+}
+
+.panel-points {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.panel-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--neutral-300);
+  animation: point-in 0.3s ease-out both;
+}
+
+.panel-points li .chev {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+  color: var(--accent-400);
+}
+
+@keyframes point-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+      /* ===================================================================
+         Mascot CTA (CTA.tsx)
+         =================================================================== */
+.cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-900);
+  padding-block: 3rem;
+}
+
+.cta__radial,
+.cta__glow {
+  pointer-events: none;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.cta__radial {
+  inset: 0;
+  background: radial-gradient(
+    60% 80% at 75% 50%,
+    rgb(75 172 198 / 0.25),
+    transparent 70%
+  );
+}
+
+.cta__glow {
+  left: -6rem;
+  top: 50%;
+  height: 18rem;
+  width: 18rem;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: rgb(75 172 198 / 0.1);
+  filter: blur(64px);
+  transition-duration: 1.2s;
+  transition-delay: 0.1s;
+}
+
+.cta.in-view .cta__radial,
+.cta.in-view .cta__glow {
+  opacity: 1;
+}
+
+.cta__inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .cta__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cta__text {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .cta__text {
+    text-align: left;
+  }
+}
+
+.cta__title {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition: opacity 0.6s var(--ease-out) 1.1s,
+    transform 0.6s var(--ease-out) 1.1s, filter 0.6s var(--ease-out) 1.1s;
+}
+
+.cta__copy {
+  margin-top: 1rem;
+  color: var(--brand-50);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease-out) 1.25s,
+    transform 0.5s var(--ease-out) 1.25s;
+}
+
+.cta__btn-wrap {
+  margin-top: 1.5rem;
+  display: inline-block;
+  border-radius: 0.5rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.5s var(--spring) 1.45s,
+    transform 0.6s var(--spring) 1.45s;
+}
+
+.cta.in-view .cta__title,
+.cta.in-view .cta__copy {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.cta.in-view .cta__btn-wrap {
+  opacity: 1;
+  transform: scale(1);
+  animation: cta-glow 1.4s ease-out 1.6s both;
+}
+
+@keyframes cta-glow {
+  0% {
+    box-shadow: 0 0 0 rgb(255 192 0 / 0);
+  }
+  60% {
+    box-shadow: 0 0 24px rgb(255 192 0 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 10px rgb(255 192 0 / 0.25);
+  }
+}
+
+.cta__arrow {
+  display: inline-flex;
+}
+
+.cta.in-view .cta__arrow {
+  animation: arrow-nudge 1.3s ease-in-out 2.2s infinite;
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+/* Mascot column */
+.cta__stage {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 4 / 4.2;
+}
+
+.cloud {
+  pointer-events: none;
+  position: absolute;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.4s ease-out var(--delay),
+    transform 0.7s var(--spring) var(--delay);
+}
+
+.cta.in-view .cloud {
+  opacity: var(--o);
+  transform: translateX(0);
+}
+
+.cloud__inner {
+  height: 100%;
+  width: 100%;
+}
+
+.cta.in-view .cloud__inner {
+  animation: float var(--float-dur) ease-in-out var(--float-delay) infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.bubble {
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  z-index: 10;
+  width: 13rem;
+  border-radius: 1rem;
+  border-bottom-left-radius: 0.125rem;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--neutral-900);
+  box-shadow: var(--shadow-xl);
+  opacity: 0;
+  transform: translateX(-62%) scale(0.6) translateY(10px);
+  transition: opacity 0.5s ease-out 0.95s, transform 0.6s var(--spring) 0.95s;
+}
+
+.cta.in-view .bubble {
+  opacity: 1;
+  transform: translateX(-62%) scale(1) translateY(0);
+}
+
+.bubble__tail {
+  position: absolute;
+  bottom: -0.375rem;
+  left: 1.5rem;
+  height: 0.75rem;
+  width: 0.75rem;
+  transform: rotate(45deg);
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  .bubble {
+    left: -1.5rem;
+    top: 0;
+    transform: translateX(0) scale(0.6) translateY(10px);
+  }
+  .cta.in-view .bubble {
+    transform: translateX(0) scale(1) translateY(0);
+  }
+  .bubble__tail {
+    left: 2rem;
+  }
+}
+
+.mascot-wrap {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(90px) rotate(4deg);
+  transition: opacity 0.6s ease-out 0.35s, transform 0.9s var(--spring) 0.35s;
+}
+
+.cta.in-view .mascot-wrap {
+  opacity: 1;
+  transform: translateX(0) rotate(0deg);
+}
+
+.mascot {
+  height: 100%;
+  width: 100%;
+}
+
+/* Mascot waving arm: 1.6s wave + 1.4s pause = 3s loop */
+.mascot__wave {
+  transform-origin: 160px 260px;
+  animation: wave 3s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  13.33% {
+    transform: rotate(-20deg);
+  }
+  26.66% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-20deg);
+  }
+  53.33%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+      /* ===================================================================
+         Footer
+         =================================================================== */
+      .site-footer {
+        border-top: 1px solid var(--neutral-300);
+        background: var(--neutral-900);
+        color: var(--neutral-100);
+      }
+      .site-footer .container {
+        padding-block: 3.5rem;
+      }
+      .footer-grid {
+        display: grid;
+        gap: 2.5rem;
+      }
+      @media (min-width: 768px) {
+        .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+      .footer-brand .brand__name { color: #fff; }
+      .footer-brand .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      /* Footer logo: fixed box size, image never stretches or overflows it */
+      .footer-brand .brand__logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .footer-brand .brand__logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .footer-about {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--neutral-300);
+      }
+      .footer-contact {
+        margin-top: 1.25rem;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--neutral-300);
+      }
+      .footer-contact .row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .footer-contact .row--top { align-items: flex-start; }
+      .footer-contact svg {
+        flex-shrink: 0;
+        color: var(--brand-400);
+      }
+      .footer-contact .row--top svg { margin-top: 0.125rem; }
+      .footer-contact a:hover { color: var(--accent-400); }
+      .footer-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      .footer-links {
+        margin-top: 1rem;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+      }
+      .footer-links a {
+        color: var(--neutral-300);
+        transition: color 0.2s ease;
+      }
+      .footer-links a:hover { color: var(--accent-400); }
+      .footer-cta-copy {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        color: var(--neutral-300);
+      }
+      .footer-cta-btn {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        padding: 0.625rem 1.25rem;
+      }
+      .footer-bottom {
+        margin-top: 3rem;
+        border-top: 1px solid #404040;
+        padding-top: 1.5rem;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--neutral-400);
+      }
+
+      /* ===================================================================
+         Reduced motion
+         =================================================================== */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          transition-delay: 0ms !important;
+        }
+        .hero-title span,
+        .hero-eyebrow,
+        .hero-copy,
+        .products-grid > .grid-item,
+        .cta-banner,
+        [data-reveal],
+        .cta__title,
+        .cta__copy,
+        .cta__btn-wrap,
+        .cloud,
+        .bubble,
+        .mascot-wrap,
+        .tabs-sidebar > .tab-btn {
+          opacity: 1 !important;
+          transform: none !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </style>
+</head>
+<body>
+  <!-- Start Preloader Area -->
+  <div class="preloader">
+    <div class="spinner"></div>
+  </div>
+  <!-- End Preloader Area -->
+
+  <!-- Start Top Header Area -->
+  <div class="top-header-area">
+    <div class="container-fluid">
+      <div class="d-flex justify-content-between ps-sm-2">
+        <ul class="social">
+          <li class="whatsapp">
+            <a href="https://api.whatsapp.com/send/?phone=%2B917806979823&text&type=phone_number&app_absent=0" target="_blank">
+              <img src="https://www.subseltechsolution.com/img/apps/10.png" alt="whatsapp" />
+            </a>
+          </li>
+          <li class="twitter">
+            <a href="https://twitter.com/SubselTech" target="_blank">
+              <i class="bx bxl-twitter"></i>
+            </a>
+          </li>
+          <li class="linkedin">
+            <a href="https://www.linkedin.com/company/subsel-tech-solution/" target="_blank">
+              <i class="bx bxl-linkedin"></i>
+            </a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-sm-3 gap-1">
+          <div class="option-item">
+            <a href="tel:+12105081986" class="call-button">
+              <i class="bx bxs-phone-call"></i> +1 210-508-1986
+            </a>
+          </div>
+          <div class="option-item">
+            <a href="tel:+917806979823" class="call-button">
+              <i class="bx bxs-phone-call"></i> +91 78069-79823
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Top Header Area -->
+
+  <!-- Start Navbar Area -->
+  <div class="navbar-area">
+    <div class="main-responsive-nav">
+      <div class="d-flex justify-content-between px-3">
+        <div class="logo">
+          <a href="index.html" class="d-flex align-items-center">
+            <img src="https://www.subseltechsolution.com/img/subselPNGLogo.png" class="black-logo" alt="logo" />
+            <span class="text-dark ps-2 title">Subsel Tech Solutions</span>
+          </a>
+        </div>
+        <button class="nav-menu-button" data-bs-toggle="offcanvas" data-bs-target="#navbar-menu">
+          <i class="bx bx-menu"></i>
+        </button>
+      </div>
+      <div class="offcanvas offcanvas-start navbar-body" id="navbar-menu">
+        <div class="offcanvas-header border-bottom">
+          <img src="https://www.subseltechsolution.com/img/subselPNGLogo.png" class="black-logo" alt="logo" />
+          <span class="offcanvas-title text-dark ps-2">Subsel Tech Solutions</span>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav">
+            <li class="nav-item border-bottom"><a href="index.html" class="nav-link">HOME</a></li>
+            <li class="nav-item border-bottom"><a href="aboutus.html" class="nav-link">ABOUT US</a></li>
+            <li class="nav-item border-bottom">
+              <a href="services.html" class="nav-link service-drop" type="button">
+                <span>SERVICES</span><i class="bx bx-chevron-down"></i>
+              </a>
+              <ul class="row ps-4" id="service_drop_menu">
+                <div class="col-lg-6 col-md-12 mb-3 nav-service">
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Migrate To Salesforce</span></a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Salesforce Consulting</span></a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Success Advisory</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Health CheckUp</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Org CleanUp</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Access Control</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Lightning Migration</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Data Migration</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Data BackUp</a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Salesforce Core Product Implementation</span></a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Sales Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Service Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce CPQ Implementation</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Field Service Lightning</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Community Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Marketing Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Finance Service Cloud</a></li>
+                </div>
+                <div class="col-lg-6 col-md-12 mb-3 nav-service">
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Salesforce Industry Product Implementation</span></a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Nonprofit</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Manufacturing Cloud Implementation</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Education Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Health Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Financial Service Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">B2b CommerceCloud</a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Salesforce Integration</span></a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Business Process Optimization</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce UI Development</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce PDF Document Generation</a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Data And Analytics</span></a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Data Cloud</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce CRM Analytics</a></li>
+                </div>
+                <div class="col-lg-6 col-md-12 mb-3 nav-service">
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Salesforce AI Implementation</span></a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Sales AI</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Service AI</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Marketing AI</a></li>
+                  <li class="nav-item ms-3"><a href="services.html" class="nav-link">Commerce AI</a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Salesforce Managed Services</span></a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Salesforce Admin Support</span></a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Hire A Salesforce Expert</span></a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>AppExchange App Development</span></a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Web App Development</span></a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link fw-bolder side-line d-flex"><span class="border border-start border-2 border-warning me-2"></span><span>Mobile App Development</span></a></li>
+                </div>
+              </ul>
+            </li>
+            <li class="nav-item border-bottom"><a href="product.html" class="nav-link">PRODUCTS</a></li>
+            <li class="nav-item border-bottom"><a href="contact_us.html" class="nav-link">CONTACT US</a></li>
+            <li>
+              <div class="consult-button">
+                <div class="d-flex align-items-center contact">
+                  <a href="https://calendar.app.google/Fd56ZBhggFu8DWs86" target="_blank" class="d-flex align-items-center">
+                    Book Free Consultation
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="main-navbar">
+      <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-md navbar-light">
+          <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="https://www.subseltechsolution.com/img/subselPNGLogo.png" class="black-logo" alt="logo" />
+            <span class="text-dark ps-2 title">Subsel Tech Solutions</span>
+          </a>
+          <div class="collapse navbar-collapse mean-menu" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a href="index.html" class="nav-link active">HOME</a></li>
+              <li class="nav-item"><a href="aboutus.html" class="nav-link">ABOUT US</a></li>
+              <li class="nav-item">
+                <a href="services.html" class="nav-link" type="button">SERVICES <i class="bx bx-chevron-down"></i></a>
+                <ul class="row dropdown-menu ps-4">
+                  <div class="col-lg-6 col-md-6 col-sm-12 md-5">
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Migrate To Salesforce</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Salesforce Consulting</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Success Advisory</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Health CheckUp</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Org CleanUp</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Access Control</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Lightning Migration</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Data Migration</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce Data BackUp</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Salesforce Core Product Implementation</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Sales Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Service Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce CPQ Implementation</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Field Service Lightning</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Community Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Marketing Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Finance Service Cloud</a></li>
+                  </div>
+                  <div class="col-lg-6 col-md-6 col-sm-12 mb-5">
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Salesforce Industry Product Implementation</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Nonprofit</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Manufacturing Cloud Implementation</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Education Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Health Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Financial Service Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">B2b CommerceCloud</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Salesforce Integration</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Business Process Optimization</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce UI Development</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce PDF Document Generation</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Data And Analytics</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Data Cloud</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Salesforce CRM Analytics</a></li>
+                  </div>
+                  <div class="col-lg-6 col-md-6 col-sm-12 mb-5 mt-0">
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Salesforce AI Implementation</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Sales AI</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Service AI</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Marketing AI</a></li>
+                    <li class="nav-item ms-3"><a href="services.html" class="nav-link">Commerce AI</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Salesforce Managed Services</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Salesforce Admin Support</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Hire A Salesforce Expert</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>AppExchange App Development</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Web App Development</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link fw-bolder fs-5 side-line"><span class="border border-start border-2 border-warning me-2"></span>Mobile App Development</a></li>
+                  </div>
+                </ul>
+              </li>
+              <li class="nav-item"><a href="product.html" class="nav-link">PRODUCTS</a></li>
+              <li class="nav-item"><a href="contact_us.html" class="nav-link">CONTACT US</a></li>
+            </ul>
+            <div class="others-options">
+              <div class="d-flex align-items-center contact">
+                <a href="https://calendar.app.google/Fd56ZBhggFu8DWs86" target="_blank" class="d-flex align-items-center">
+                  Book Free Consultation
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <!-- End Navbar Area -->
+   <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products — Subsel Tech Solutions</title>
+    <meta
+      name="description"
+      content="Packaged Salesforce applications built by Subsel Tech Solutions and tested in real orgs."
+    />
+    <link rel="icon" href="https://www.subseltechsolution.com/img/subselPNGLogo.png" />
+
+    <style>
+      /* ===================================================================
+         Design tokens (the Tailwind theme, as CSS custom properties)
+         =================================================================== */
+      :root {
+        --brand-50: #EAF6F9;
+        --brand-100: #D3EEF5;
+        --brand-200: #A9DCE9;
+        --brand-400: #4BACC6;
+        --brand-600: #227D96;
+        --brand-900: #0F4C5C;
+
+        --accent-50: #FFF8E6;
+        --accent-400: #FFC000;
+        --accent-600: #E6A800;
+        --accent-900: #4A3300;
+
+        --neutral-50: #FAFAFA;
+        --neutral-100: #F2F2F2;
+        --neutral-200: #E5E5E5;
+        --neutral-300: #D4D4D4;
+        --neutral-400: #A3A3A3;
+        --neutral-700: #404040;
+        --neutral-900: #2B3440;
+
+        --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+          0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
+
+      /* Needed so the conic-gradient border can actually animate its angle */
+      @property --angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+
+      /* ---------- Reset ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        color: var(--neutral-900);
+        background: #fff;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      ul {
+        list-style: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent-400);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      /* ---------- Icons (lucide) ---------- */
+      .ic {
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      .ic-14 { width: 14px; height: 14px; }
+      .ic-16 { width: 16px; height: 16px; }
+      .ic-18 { width: 18px; height: 18px; }
+      .ic-24 { width: 24px; height: 24px; }
+      .ic-28 { width: 28px; height: 28px; stroke-width: 1.5; }
+
+      /* ---------- Buttons ---------- */
+      .btn-accent {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 0.5rem;
+        background: var(--accent-400);
+        color: var(--accent-900);
+        font-weight: 500;
+        padding: 0.75rem 1.5rem;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .btn-accent:hover {
+        background: var(--accent-600);
+        color: #fff;
+      }
+      .btn-accent--sm {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      /* ===================================================================
+         Products hero
+         =================================================================== */
+      .products-hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--neutral-50);
+        padding-block: 6rem;
+      }
+      .hero-blob {
+        pointer-events: none;
+        position: absolute;
+        height: 20rem;
+        width: 20rem;
+        border-radius: 9999px;
+        filter: blur(64px);
+      }
+      .hero-blob--brand {
+        left: -6rem;
+        top: -6rem;
+        background: rgb(75 172 198 / 0.25);
+      }
+      .hero-blob--accent {
+        right: -6rem;
+        bottom: -6rem;
+        background: rgb(255 192 0 / 0.25);
+      }
+
+      /* Floating cloud badges — each keeps its own amplitude/duration/delay */
+      .hero-cloud {
+        pointer-events: none;
+        position: absolute;
+        display: none;
+        animation: cloud-float var(--dur) ease-in-out var(--delay) infinite;
+      }
+      @keyframes cloud-float {
+        0%,
+        100% { transform: translateY(0); }
+        50% { transform: translateY(var(--shift)); }
+      }
+      @media (min-width: 768px) {
+        .hero-cloud[data-bp="md"] { display: block; }
+      }
+      @media (min-width: 1024px) {
+        .hero-cloud[data-bp="lg"] { display: block; }
+      }
+
+      .hero-inner {
+        position: relative;
+        max-width: 56rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+        text-align: center;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        color: var(--brand-600);
+        animation: rise 0.5s ease-out both;
+      }
+      .hero-eyebrow .rule {
+        display: block;
+        height: 1px;
+        width: 1.5rem;
+        background: var(--brand-600);
+      }
+      .hero-title {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: 0.5rem;
+        font-size: 2.25rem;
+        line-height: 1.15;
+        font-weight: 700;
+        color: var(--neutral-900);
+      }
+      @media (min-width: 768px) {
+        .hero-title { font-size: 3rem; }
+      }
+      .hero-title span {
+        animation: rise-word 0.4s ease-out both;
+        animation-delay: var(--d);
+      }
+      .hero-title .accent {
+        color: var(--brand-600);
+      }
+      .hero-copy {
+        margin-inline: auto;
+        margin-top: 1.5rem;
+        max-width: 42rem;
+        color: var(--neutral-700);
+        animation: rise 0.5s ease-out 0.4s both;
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes rise-word {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ===================================================================
+         Product grid — tilt cards with spinning conic border
+         =================================================================== */
+      .products-section {
+        background: #fff;
+        padding-block: 6rem;
+      }
+      .container {
+        width: 100%;
+        max-width: 72rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+      .products-grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      /* stagger: each item reveals 0.1s after the previous one */
+      /* Cards slide in from the left as they scroll into view, and retreat
+         back to the left if scrolled out of view (repeatable, not once). */
+      .products-grid > .grid-item {
+        opacity: 0;
+        transform: translateX(-64px);
+        transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+        transition-delay: var(--d);
+      }
+      .products-grid.in-view > .grid-item {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .tilt-border {
+        height: 100%;
+        border-radius: 0.75rem;
+        padding: 2px;
+        perspective: 700px;
+        background: conic-gradient(
+          from var(--angle),
+          var(--brand-400),
+          var(--accent-400),
+          var(--brand-400)
+        );
+        animation: border-spin 4s linear infinite;
+      }
+      @keyframes border-spin {
+        to { --angle: 360deg; }
+      }
+      /* Fallback for browsers without @property: a static gradient ring */
+      @supports not (background: conic-gradient(from var(--angle), red, blue)) {
+        .tilt-border {
+          background: linear-gradient(135deg, var(--brand-400), var(--accent-400));
+          animation: none;
+        }
+      }
+
+      .tilt-card {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        border-radius: 10px;
+        border: 1px solid var(--neutral-300);
+        background: #fff;
+        padding: 1.5rem;
+        transform-style: preserve-3d;
+        transition: transform 0.15s ease-out;
+      }
+      .tilt-card__rule {
+        height: 0.25rem;
+        width: 2.5rem;
+        border-radius: 9999px;
+        background: var(--accent-400);
+      }
+      .tilt-card__name {
+        margin-top: 1rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+      }
+      .tilt-card__desc {
+        margin-top: 0.5rem;
+        flex: 1;
+        font-size: 0.875rem;
+        color: var(--neutral-700);
+      }
+      .tilt-card__tags {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tag {
+        border-radius: 9999px;
+        background: var(--brand-50);
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--brand-600);
+      }
+
+      /* ===================================================================
+         CTA banner
+         =================================================================== */
+      .cta-banner-section {
+        background: var(--neutral-50);
+        padding-block: 4rem;
+      }
+      .cta-banner {
+        max-width: 56rem;
+        margin-inline: auto;
+        border-radius: 1rem;
+        background: linear-gradient(
+          to bottom right,
+          var(--brand-400),
+          var(--accent-400)
+        );
+        padding: 3rem 2rem;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(24px) scale(1.08);
+        transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+      }
+      .cta-banner.in-view {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .cta-banner h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      @media (min-width: 768px) {
+        .cta-banner h2 { font-size: 1.875rem; }
+      }
+      .cta-banner p {
+        margin-top: 0.75rem;
+        color: rgb(255 255 255 / 0.9);
+      }
+      .cta-banner a {
+        margin-top: 1.5rem;
+        display: inline-block;
+        border-radius: 0.5rem;
+        background: var(--accent-400);
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        color: var(--accent-900);
+        transition: background-color 0.2s ease, color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .cta-banner a:hover {
+        background: var(--accent-600);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+
+
+      /* ---------- Section eyebrow + generic scroll reveal ---------- */
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        color: var(--brand-600);
+      }
+      .eyebrow--center { justify-content: center; }
+      .eyebrow--light { color: var(--brand-400); }
+      .eyebrow .rule {
+        display: block;
+        height: 1px;
+        width: 1.5rem;
+        background: currentColor;
+      }
+
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(28px) scale(1.05);
+        transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+      }
+      [data-reveal].in-view {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* ===================================================================
+         Product tabs (ProductTabs.tsx)
+         =================================================================== */
+.tabs-section {
+  background: var(--neutral-900);
+  padding-block: 4rem;
+}
+
+.tabs-heading {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.tabs-heading h2 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .tabs-heading h2 {
+    font-size: 2.25rem;
+  }
+}
+
+.tabs-layout {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .tabs-layout {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+/* Sidebar */
+.tabs-sidebar {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.75rem;
+  backdrop-filter: blur(12px);
+}
+
+/* the sliding highlight that mirrors framer-motion's shared layoutId */
+.tabs-sidebar__indicator {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: 0;
+  height: 0;
+  border-radius: 0.5rem;
+  background: rgb(34 125 150 / 0.85);
+  box-shadow: 0 10px 20px -5px rgb(75 172 198 / 0.4);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--y, 0px));
+  transition: transform 0.4s var(--spring), height 0.4s var(--spring),
+    opacity 0.2s ease;
+  will-change: transform, height;
+}
+
+.tabs-sidebar__indicator.is-ready {
+  opacity: 1;
+}
+
+/* The active button lifts on hover — the shared highlight lifts with it,
+   the way framer's layoutId background did (it lived inside the button). */
+.tabs-sidebar.is-lifting .tabs-sidebar__indicator {
+  transform: translateY(calc(var(--y, 0px) - 3px)) scale(1.02);
+}
+
+/* Scroll-linked zoom. JS writes --z (scale) and --ty (parallax shift): the box
+   zooms in and lifts as it nears the centre of the viewport, and zooms back out
+   as it leaves. No blur and no fade — the text has to stay legible the whole
+   way through. */
+.tabs-panel {
+  transform: translateY(var(--ty, 0px)) scale(var(--z, 1));
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden; /* keeps text crisp while scaled */
+  /* depth cues that scale with proximity — these don't touch the text */
+  border-color: rgba(255, 255, 255, calc(0.08 + 0.18 * var(--p, 0)));
+  box-shadow: 0 calc(10px + 30px * var(--p, 0))
+      calc(20px + 50px * var(--p, 0)) rgba(0, 0, 0, calc(0.15 + 0.25 * var(--p, 0))),
+    0 0 calc(40px * var(--p, 0)) rgba(75, 172, 198, calc(0.25 * var(--p, 0)));
+}
+
+
+
+/* Panel matches the sidebar's height on desktop (grid stretch), so switching
+   tabs never resizes the section. */
+@media (max-width: 767px) {
+  .tabs-panel {
+    min-height: 0;
+  }
+}
+
+.tab-btn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--neutral-300);
+  background: transparent;
+  opacity: 0;
+  translate: -32px 0;
+  transition-property: opacity, translate, background-color, transform, color;
+  transition-duration: 2.8s, 2.8s, 0.2s, 0.35s, 0.2s;
+  transition-timing-function: var(--ease-out), var(--ease-out), ease, var(--spring), ease;
+  transition-delay: var(--d), var(--d), 0s, 0s, 0s;
+}
+
+/* Reveal: each tab slides in from the left and settles into place,
+   individually, as it's scrolled into view — and reverses (slides back
+   left) if scrolled back out of view, since this is a transition, not a
+   one-shot animation. */
+.tab-btn.in-view {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.tab-btn:hover {
+  background: rgb(255 255 255 / 0.05);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.tab-btn:active {
+  transform: scale(0.98);
+}
+
+.tab-btn.is-active,
+.tab-btn.is-active .tab-btn__arrow {
+  color: #fff;
+}
+
+/* Safety net: whichever tab the user has selected must never disappear,
+   even if the scroll-reveal toggle would otherwise hide it. */
+.tab-btn.is-active {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+}
+
+.tab-btn__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: var(--brand-400);
+  transition: background-color 0.35s var(--spring), width 0.35s var(--spring);
+}
+
+.tab-btn.is-active .tab-btn__bar {
+  width: 4px;
+  background: var(--accent-400);
+}
+
+.tab-btn__arrow,
+.tab-btn__label {
+  position: relative;
+  z-index: 10;
+}
+
+/* Content panel */
+.tabs-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease;
+}
+
+.tabs-panel:hover {
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+@media (min-width: 768px) {
+  .tabs-panel {
+    padding: 2rem;
+  }
+}
+
+.panel-inner {
+  position: relative;
+  animation: panel-in 0.35s var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.panel-shine {
+  position: absolute;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgb(255 255 255 / 0.35),
+    transparent
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  animation: shine 0.9s ease-in-out 0.15s both;
+}
+
+@keyframes shine {
+  from {
+    left: -120%;
+  }
+  to {
+    left: 150%;
+  }
+}
+
+.panel-icon {
+  display: flex;
+  height: 4rem;
+  width: 4rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgb(75 172 198 / 0.6);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--brand-400);
+  backdrop-filter: blur(4px);
+  animation: icon-in 0.5s var(--spring) both;
+}
+
+.panel-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.5;
+}
+
+@keyframes icon-in {
+  from {
+    transform: scale(0) rotate(-15deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.panel-title {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .panel-title {
+    font-size: 1.875rem;
+  }
+}
+
+.panel-points {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.panel-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--neutral-300);
+  animation: point-in 0.3s ease-out both;
+}
+
+.panel-points li .chev {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+  color: var(--accent-400);
+}
+
+@keyframes point-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+      /* ===================================================================
+         Mascot CTA (CTA.tsx)
+         =================================================================== */
+.cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-900);
+  padding-block: 3rem;
+}
+
+.cta__radial,
+.cta__glow {
+  pointer-events: none;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.cta__radial {
+  inset: 0;
+  background: radial-gradient(
+    60% 80% at 75% 50%,
+    rgb(75 172 198 / 0.25),
+    transparent 70%
+  );
+}
+
+.cta__glow {
+  left: -6rem;
+  top: 50%;
+  height: 18rem;
+  width: 18rem;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: rgb(75 172 198 / 0.1);
+  filter: blur(64px);
+  transition-duration: 1.2s;
+  transition-delay: 0.1s;
+}
+
+.cta.in-view .cta__radial,
+.cta.in-view .cta__glow {
+  opacity: 1;
+}
+
+.cta__inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .cta__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cta__text {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .cta__text {
+    text-align: left;
+  }
+}
+
+.cta__title {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition: opacity 0.6s var(--ease-out) 1.1s,
+    transform 0.6s var(--ease-out) 1.1s, filter 0.6s var(--ease-out) 1.1s;
+}
+
+.cta__copy {
+  margin-top: 1rem;
+  color: var(--brand-50);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease-out) 1.25s,
+    transform 0.5s var(--ease-out) 1.25s;
+}
+
+.cta__btn-wrap {
+  margin-top: 1.5rem;
+  display: inline-block;
+  border-radius: 0.5rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.5s var(--spring) 1.45s,
+    transform 0.6s var(--spring) 1.45s;
+}
+
+.cta.in-view .cta__title,
+.cta.in-view .cta__copy {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.cta.in-view .cta__btn-wrap {
+  opacity: 1;
+  transform: scale(1);
+  animation: cta-glow 1.4s ease-out 1.6s both;
+}
+
+@keyframes cta-glow {
+  0% {
+    box-shadow: 0 0 0 rgb(255 192 0 / 0);
+  }
+  60% {
+    box-shadow: 0 0 24px rgb(255 192 0 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 10px rgb(255 192 0 / 0.25);
+  }
+}
+
+.cta__arrow {
+  display: inline-flex;
+}
+
+.cta.in-view .cta__arrow {
+  animation: arrow-nudge 1.3s ease-in-out 2.2s infinite;
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+/* Mascot column */
+.cta__stage {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 4 / 4.2;
+}
+
+.cloud {
+  pointer-events: none;
+  position: absolute;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.4s ease-out var(--delay),
+    transform 0.7s var(--spring) var(--delay);
+}
+
+.cta.in-view .cloud {
+  opacity: var(--o);
+  transform: translateX(0);
+}
+
+.cloud__inner {
+  height: 100%;
+  width: 100%;
+}
+
+.cta.in-view .cloud__inner {
+  animation: float var(--float-dur) ease-in-out var(--float-delay) infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.bubble {
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  z-index: 10;
+  width: 13rem;
+  border-radius: 1rem;
+  border-bottom-left-radius: 0.125rem;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--neutral-900);
+  box-shadow: var(--shadow-xl);
+  opacity: 0;
+  transform: translateX(-62%) scale(0.6) translateY(10px);
+  transition: opacity 0.5s ease-out 0.95s, transform 0.6s var(--spring) 0.95s;
+}
+
+.cta.in-view .bubble {
+  opacity: 1;
+  transform: translateX(-62%) scale(1) translateY(0);
+}
+
+.bubble__tail {
+  position: absolute;
+  bottom: -0.375rem;
+  left: 1.5rem;
+  height: 0.75rem;
+  width: 0.75rem;
+  transform: rotate(45deg);
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  .bubble {
+    left: -1.5rem;
+    top: 0;
+    transform: translateX(0) scale(0.6) translateY(10px);
+  }
+  .cta.in-view .bubble {
+    transform: translateX(0) scale(1) translateY(0);
+  }
+  .bubble__tail {
+    left: 2rem;
+  }
+}
+
+.mascot-wrap {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(90px) rotate(4deg);
+  transition: opacity 0.6s ease-out 0.35s, transform 0.9s var(--spring) 0.35s;
+}
+
+.cta.in-view .mascot-wrap {
+  opacity: 1;
+  transform: translateX(0) rotate(0deg);
+}
+
+.mascot {
+  height: 100%;
+  width: 100%;
+}
+
+/* Mascot waving arm: 1.6s wave + 1.4s pause = 3s loop */
+.mascot__wave {
+  transform-origin: 160px 260px;
+  animation: wave 3s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  13.33% {
+    transform: rotate(-20deg);
+  }
+  26.66% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-20deg);
+  }
+  53.33%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+      /* ===================================================================
+         Footer
+         =================================================================== */
+      .site-footer {
+        border-top: 1px solid var(--neutral-300);
+        background: var(--neutral-900);
+        color: var(--neutral-100);
+      }
+      .site-footer .container {
+        padding-block: 3.5rem;
+      }
+      .footer-grid {
+        display: grid;
+        gap: 2.5rem;
+      }
+      @media (min-width: 768px) {
+        .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+      .footer-brand .brand__name { color: #fff; }
+      .footer-brand .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      /* Footer logo: fixed box size, image never stretches or overflows it */
+      .footer-brand .brand__logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .footer-brand .brand__logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .footer-about {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--neutral-300);
+      }
+      .footer-contact {
+        margin-top: 1.25rem;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--neutral-300);
+      }
+      .footer-contact .row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .footer-contact .row--top { align-items: flex-start; }
+      .footer-contact svg {
+        flex-shrink: 0;
+        color: var(--brand-400);
+      }
+      .footer-contact .row--top svg { margin-top: 0.125rem; }
+      .footer-contact a:hover { color: var(--accent-400); }
+      .footer-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #fff;
+      }
+      .footer-links {
+        margin-top: 1rem;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+      }
+      .footer-links a {
+        color: var(--neutral-300);
+        transition: color 0.2s ease;
+      }
+      .footer-links a:hover { color: var(--accent-400); }
+      .footer-cta-copy {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        color: var(--neutral-300);
+      }
+      .footer-cta-btn {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        padding: 0.625rem 1.25rem;
+      }
+      .footer-bottom {
+        margin-top: 3rem;
+        border-top: 1px solid #404040;
+        padding-top: 1.5rem;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--neutral-400);
+      }
+
+      /* ===================================================================
+         Reduced motion
+         =================================================================== */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          transition-delay: 0ms !important;
+        }
+        .hero-title span,
+        .hero-eyebrow,
+        .hero-copy,
+        .products-grid > .grid-item,
+        .cta-banner,
+        [data-reveal],
+        .cta__title,
+        .cta__copy,
+        .cta__btn-wrap,
+        .cloud,
+        .bubble,
+        .mascot-wrap,
+        .tabs-sidebar > .tab-btn {
+          opacity: 1 !important;
+          transform: none !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <!-- ================= Hero ================= -->
+      <section class="products-hero">
+        <div class="hero-blob hero-blob--brand" aria-hidden="true"></div>
+        <div class="hero-blob hero-blob--accent" aria-hidden="true"></div>
+
+        <!-- Cloud badge accents (injected by JS from the `heroClouds` list) -->
+        <div data-hero-clouds></div>
+
+        <div class="hero-inner">
+          <span class="hero-eyebrow">
+            <span class="rule"></span>
+            PRODUCTS
+          </span>
+
+          <h1 class="hero-title" data-hero-title></h1>
+
+          <p class="hero-copy">
+            Packaged Salesforce applications built by our own team, tested in
+            real orgs before they ever reached the AppExchange.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= Product grid ================= -->
+      <section class="products-section">
+        <div class="container">
+          <div class="products-grid" data-products-grid></div>
+        </div>
+      </section>
+
+      <!-- ================= CTA banner ================= -->
+      <section class="cta-banner-section">
+        <div class="cta-banner" data-reveal>
+          <h2>Want a custom-built app instead?</h2>
+          <p>
+            If none of these fit, we build AppExchange-ready apps from
+            scratch, built around your exact workflow.
+          </p>
+          <a href="/contact">Talk To Us</a>
+        </div>
+      </section>
+
+      <!-- ================= Product tabs ================= -->
+      <div data-tabs-slot></div>
+
+      <!-- ================= Mascot CTA ================= -->
+      <div data-cta-slot></div>
+    </main>
+
+    <div data-site-footer></div>
+
+    <script>
+      /* =================================================================
+         DATA — navigation.ts + products.ts
+         ================================================================= */
+      const LOGO_SRC = "https://www.subseltechsolution.com/img/subselPNGLogo.png";
+      const bookConsultationHref = "https://calendar.app.google/Fd56ZBhggFu8DWs86";
+
+      /* data/navigation.ts */
+      const mainNav = [
+        { label: "Home", href: "/" },
+        { label: "About Us", href: "/about" },
+        {
+          label: "Services",
+          href: "/services",
+          groups: [
+            {
+              label: "Salesforce",
+              children: [
+                { label: "Salesforce Consulting Services", href: "/salesforce-consulting-services" },
+                { label: "Salesforce Development Company", href: "/salesforce-development-company" },
+                { label: "Salesforce Integration Services", href: "/salesforce-integration-services" },
+                { label: "Salesforce AI Solutions", href: "/salesforce-ai-solutions" },
+                { label: "Salesforce Managed Services", href: "/salesforce-managed-services" },
+                { label: "Salesforce Migration Services", href: "/salesforce-migration-services" },
+              ],
+            },
+            {
+              label: "Web Development",
+              children: [
+                { label: "Frontend Development", href: "/frontend-development" },
+                { label: "Backend Development", href: "/backend-development" },
+                { label: "Full Stack Development", href: "/full-stack-development" },
+                { label: "Website Development", href: "/website-development" },
+                { label: "E-Commerce Development", href: "/ecommerce-development" },
+                { label: "Mobile-Friendly Solutions", href: "/mobile-friendly-web-development" },
+                { label: "UI/UX Design Services", href: "/ui-ux-design-services" },
+              ],
+            },
+          ],
+        },
+        { label: "Products", href: "/products" },
+        { label: "Contact Us", href: "/contact" },
+        { label: "Blogs", href: "/blogs" },
+      ];
+
+      /* Footer link sets */
+      const serviceLinks = [
+        { label: "Salesforce Consulting Services", href: "/salesforce-consulting-services" },
+        { label: "Salesforce Development Company", href: "/salesforce-development-company" },
+        { label: "Salesforce Integration Services", href: "/salesforce-integration-services" },
+        { label: "Salesforce AI Solutions", href: "/salesforce-ai-solutions" },
+        { label: "Salesforce Managed Services", href: "/salesforce-managed-services" },
+        { label: "Salesforce Migration Services", href: "/salesforce-migration-services" },
+      ];
+
+      const quickLinks = [
+        { label: "Home", href: "/" },
+        { label: "About Us", href: "/about" },
+        { label: "Products", href: "/products" },
+        { label: "Contact Us", href: "/contact" },
+        { label: "Blogs", href: "/blogs" },
+      ];
+
+      /* Swap these for your real /data/products.ts entries */
+      const products = [
+        {
+          slug: "lead-router",
+          name: "Lead Router",
+          description:
+            "Applies your assignment rules the moment a lead lands in Salesforce, so no enquiry sits unowned in a queue. Admins configure rules without code, and every routing decision is logged.",
+          tags: ["Sales Cloud", "Automation", "Apex"],
+        },
+        {
+          slug: "data-sync",
+          name: "Data Sync",
+          description:
+            "Connects Salesforce to your databases, ERPs, and web services with scheduled and real-time sync, field-level mapping, and clear reporting when a record can't be written.",
+          tags: ["Integration", "REST API", "Batch Apex"],
+        },
+        {
+          slug: "insight-board",
+          name: "Insight Board",
+          description:
+            "Turns Salesforce data into dashboards built around how your business measures itself: pipeline health, rep performance, and forecast accuracy, refreshed on your schedule.",
+          tags: ["Analytics", "Dashboards", "LWC"],
+        },
+        {
+          slug: "consent-hub",
+          name: "Consent Hub",
+          description:
+            "Captures and stores marketing consent against every contact, with an audit trail your compliance team can hand over without a spreadsheet export.",
+          tags: ["Compliance", "Marketing Cloud"],
+        },
+      ];
+
+      /* Hero cloud accents — position, size, float amplitude, duration, delay,
+         and the breakpoint each becomes visible at (md or lg) */
+      const heroClouds = [
+        { style: "right:3rem;top:2rem;height:6rem;width:6rem;opacity:.5;", shift: "-13px", dur: "4.2s", delay: "0s", bp: "md" },
+        { style: "left:3.5rem;bottom:3rem;height:4rem;width:4rem;opacity:.4;", shift: "7px", dur: "3.4s", delay: ".5s", bp: "lg" },
+        { style: "left:25%;top:1.5rem;height:2.5rem;width:2.5rem;opacity:.3;", shift: "-8px", dur: "2.8s", delay: "1.2s", bp: "lg" },
+        { style: "right:25%;bottom:2.5rem;height:2.25rem;width:2.25rem;opacity:.3;", shift: "9px", dur: "3.7s", delay: ".9s", bp: "lg" },
+        { style: "left:33.333%;top:50%;height:1.5rem;width:1.5rem;opacity:.25;", shift: "-6px", dur: "2.5s", delay: "1.6s", bp: "lg" },
+        { style: "right:33.333%;top:50%;height:1.25rem;width:1.25rem;opacity:.25;", shift: "11px", dur: "4.6s", delay: ".3s", bp: "lg" },
+        { style: "right:2rem;top:50%;height:3rem;width:3rem;opacity:.35;", shift: "-10px", dur: "4s", delay: "1.8s", bp: "md" },
+        { style: "left:2rem;top:25%;height:1.75rem;width:1.75rem;opacity:.25;", shift: "6px", dur: "3.2s", delay: ".7s", bp: "lg" },
+      ];
+
+      const heroWords = "Tools we've built and shipped ourselves.".split(" ");
+
+      /* =================================================================
+         HELPERS
+         ================================================================= */
+      const el = (s, r = document) => r.querySelector(s);
+      const els = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const esc = (str) =>
+        String(str).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        }[c]));
+      /* Inline lucide icon set — no CDN, so nothing can fail to load. */
+      const ICONS = {
+        "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+        menu: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+        x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+        mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+        phone:
+          '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+        "map-pin":
+          '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+        "file-code-2":
+          '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m5 12-3 3 3 3"/><path d="m9 18 3-3-3-3"/>',
+        "building-2":
+          '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+        workflow:
+          '<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>',
+        puzzle:
+          '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+        plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+        "arrow-up-right-from-circle":
+          '<path d="M22 12A10 10 0 1 1 12 2"/><path d="M22 2 12 12"/><path d="M16 2h6v6"/>',
+        settings:
+          '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+      };
+
+      const icon = (name, size = 16) => `
+        <svg class="ic ic-${size}" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+
+      /* Icons are inline now — nothing to hydrate. */
+      const refreshIcons = () => {};
+
+      /* =================================================================
+         CloudBadge.tsx
+         ================================================================= */
+      function cloudBadgeSvg() {
+        return `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height:100%;width:100%" aria-hidden="true">
+          <defs>
+            <linearGradient id="cloudBadgeGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6FC3D9" />
+              <stop offset="100%" stop-color="#4BACC6" />
+            </linearGradient>
+          </defs>
+          <path d="M30 66 C21 66 14 59 14 50 C14 42 20 35 28 34 C30 24 39 17 50 17 C61 17 70 24 72 34 C80 35 86 42 86 50 C86 59 79 66 70 66 Z" fill="url(#cloudBadgeGradient)" />
+          <path d="M30 34 C33 27 40 22 48 21 C46 24 45 28 45 32 C39 32 34 33 30 36 Z" fill="white" opacity="0.25" />
+        </svg>`;
+      }
+
+      /* =================================================================
+         Footer.tsx
+         ================================================================= */
+      function renderFooter() {
+        const list = (links) =>
+          links.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join("");
+
+        return `
+          <footer class="site-footer">
+            <div class="container">
+              <div class="footer-grid">
+                <div class="footer-brand">
+                  <div class="brand">
+                    <span class="brand__logo">
+                      <img src="${LOGO_SRC}" alt="Subsel Tech Solutions" />
+                    </span>
+                    <span class="brand__name">Subsel Tech Solutions</span>
+                  </div>
+                  <p class="footer-about">
+                    A Salesforce ISV Partner helping businesses implement, migrate,
+                    and extend their CRM with reliable, tailored solutions.
+                  </p>
+                  <div class="footer-contact">
+                    <div class="row row--top">
+                      ${icon("map-pin")}
+                      <span>23/2, Madavadiyar Street, Thiruvarur, Tamil Nadu, India</span>
+                    </div>
+                    <div class="row">
+                      ${icon("phone")}
+                      <a href="tel:+917806979823">+91 78069 79823</a>
+                    </div>
+                    <div class="row">
+                      ${icon("mail")}
+                      <a href="mailto:info@subseltechsolution.com">info@subseltechsolution.com</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="footer-title">Services</span>
+                  <ul class="footer-links">${list(serviceLinks)}</ul>
+                </div>
+
+                <div>
+                  <span class="footer-title">Quick Links</span>
+                  <ul class="footer-links">${list(quickLinks)}</ul>
+                </div>
+
+                <div>
+                  <span class="footer-title">Get In Touch</span>
+                  <p class="footer-cta-copy">
+                    Have a project in mind? Book a free consultation and we'll
+                    walk through it together.
+                  </p>
+                  <a class="btn-accent footer-cta-btn" href="/contact">Book Free Consultation</a>
+                </div>
+              </div>
+
+              <div class="footer-bottom">
+                © <span data-year></span> Subsel Tech Solutions Private Limited. All rights reserved.
+              </div>
+            </div>
+          </footer>`;
+      }
+
+      /* =================================================================
+         Products page — hero words, cloud accents, tilt cards
+         ================================================================= */
+      function renderHero() {
+        el("[data-hero-clouds]").innerHTML = heroClouds
+          .map(
+            (c) => `
+            <div class="hero-cloud" data-bp="${c.bp}"
+                 style="${c.style}--shift:${c.shift};--dur:${c.dur};--delay:${c.delay};">
+              ${cloudBadgeSvg()}
+            </div>`
+          )
+          .join("");
+
+        el("[data-hero-title]").innerHTML = heroWords
+          .map(
+            (word, i) =>
+              `<span class="${
+                word === "shipped" || word === "ourselves." ? "accent" : ""
+              }" style="--d:${(0.05 * i).toFixed(2)}s">${esc(word)}</span>`
+          )
+          .join(" ");
+      }
+
+      function renderProducts() {
+        const grid = el("[data-products-grid]");
+
+        grid.innerHTML = products
+          .map(
+            (product, i) => `
+            <div class="grid-item" style="--d:${(0.1 * i).toFixed(2)}s">
+              <div class="tilt-border">
+                <div class="tilt-card" data-tilt>
+                  <div class="tilt-card__rule"></div>
+                  <h3 class="tilt-card__name">${esc(product.name)}</h3>
+                  <p class="tilt-card__desc">${esc(product.description)}</p>
+                  <div class="tilt-card__tags">
+                    ${product.tags
+                      .map((tag) => `<span class="tag">${esc(tag)}</span>`)
+                      .join("")}
+                  </div>
+                </div>
+              </div>
+            </div>`
+          )
+          .join("");
+
+        /* TiltCard: pointer-tracked 3D tilt, max ±7deg, springs back on leave */
+        els("[data-tilt]", grid).forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const x = -py * 7;
+            const y = px * 7;
+            card.style.transform = `rotateX(${x}deg) rotateY(${y}deg) translateY(${
+              x || y ? -2 : 0
+            }px)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+          });
+        });
+      }
+
+            /* Topics for the Product tabs section */
+            const topics = [
+              {
+                slug: "custom-applications",
+                label: "Creating Custom Applications",
+                icon: "file-code-2",
+                heading: "Creating Custom Applications",
+                points: [
+                  "Salesforce is a cloud-based CRM platform built to help teams collaborate easily and stay closely connected with their customers.",
+                  "It brings structure and ease of management to the customer-business relationship through reliable cloud computing technology.",
+                  "As integration needs evolve, Salesforce provides developer tools that let us extend the platform's existing features to meet more advanced requirements.",
+                  "Because Salesforce runs in the cloud, there are best practices and platform limitations a development partner needs to understand well — this is an area we focus on closely.",
+                  "Our engineers are experienced across Salesforce APIs, Apex, Salesforce1, and Visualforce.",
+                  "We support projects end-to-end, from initial development through to deployment on the Salesforce AppExchange.",
+                ],
+              },
+              {
+                slug: "salesforce-implementation-partner",
+                label: "Salesforce Implementation Partner",
+                icon: "building-2",
+                heading: "Salesforce Implementation Partner",
+                points: [
+                  "With a strong grasp of the platform and years of Salesforce implementation experience, Subsel Tech Solutions Private Limited has delivered high-quality projects for clients across industries worldwide, backed by a consistently high client satisfaction rate.",
+                  "We have extensive experience building custom Salesforce applications using Apex and Visualforce.",
+                  "Our services span custom application development, integrating Salesforce with customer databases or web services, and building and connecting mashup applications.",
+                ],
+              },
+              {
+                slug: "developing-workflows",
+                label: "Developing Workflows In Salesforce",
+                icon: "workflow",
+                heading: "Developing Workflows In Salesforce",
+                points: [
+                  "Salesforce is highly customizable by design.",
+                  "Without writing a single line of code, teams can create custom objects, view elements, form analytics, and much more within the platform.",
+                  "For clients adapting to Salesforce, we offer services to tailor these workflows to match how their business actually operates.",
+                ],
+              },
+              {
+                slug: "custom-application-development",
+                label: "Custom Salesforce Application Development",
+                icon: "puzzle",
+                heading: "Custom Salesforce Application Development",
+                points: [
+                  "Salesforce provides developer tools for third-party developers to accomplish advanced tasks that go beyond what's possible through the standard UI.",
+                  "For clients who need deeper customization, we offer development services built on Salesforce APIs, Apex, and Visualforce.",
+                  "Custom applications built with Apex or Visualforce can be deployed within Salesforce to extend functionality exactly as required.",
+                ],
+              },
+              {
+                slug: "salesforce-integration",
+                label: "Salesforce Integration",
+                icon: "plug",
+                heading: "Salesforce Integration",
+                points: [
+                  "A typical Salesforce integration involves pulling data from customer databases and surfacing it inside a custom page, so users can work with it without ever leaving Salesforce.",
+                  "We offer integration services that connect customer databases through web services or other methods, depending on what fits the client's systems best.",
+                ],
+              },
+              {
+                slug: "migration-to-salesforce",
+                label: "Migration To Salesforce",
+                icon: "arrow-up-right-from-circle",
+                heading: "Migration To Salesforce",
+                points: [
+                  "We help clients migrate their existing data and applications into Salesforce, whether that data lives in a database, MS Dynamics, spreadsheets, or another format.",
+                  "This process can get tedious for clients dealing with large volumes of data — handing that work to us lets clients stay focused on their core Salesforce project goals.",
+                ],
+              },
+              {
+                slug: "consulting-and-administration",
+                label: "Salesforce Consulting And Administration",
+                icon: "settings",
+                heading: "Salesforce Consulting And Administration",
+                points: [
+                  "We offer remote administration and consulting services for Salesforce development.",
+                  "Our administrators can remotely manage a client's Salesforce account — handling user administration, permissions and roles, analytics, troubleshooting, and ongoing recommendations.",
+                ],
+              },
+            ];
+      
+            /* Cloud badge accents in the CTA — position, opacity and entrance delay */
+            const clouds = [
+              { style: "left:-1.5rem;top:1rem;height:3.5rem;width:3.5rem;", opacity: 0.7, delay: 0.15 },
+              { style: "right:-1rem;top:25%;height:2.25rem;width:2.25rem;", opacity: 0.5, delay: 0.25 },
+              { style: "right:-0.5rem;bottom:2.5rem;height:1.5rem;width:1.5rem;", opacity: 0.4, delay: 0.35 },
+              { style: "left:-0.5rem;bottom:4rem;height:2rem;width:2rem;", opacity: 0.45, delay: 0.2 },
+              { style: "left:25%;top:-1rem;height:1.25rem;width:1.25rem;", opacity: 0.35, delay: 0.4 },
+              { style: "right:25%;bottom:0.5rem;height:1rem;width:1rem;", opacity: 0.3, delay: 0.3 },
+            ];
+
+      function mascotSvg() {
+        return `
+        <svg class="mascot" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="headGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6FC3D9" />
+              <stop offset="100%" stop-color="#3A9BB8" />
+            </linearGradient>
+            <linearGradient id="bodyGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E93AC" />
+              <stop offset="100%" stop-color="#1D6B80" />
+            </linearGradient>
+            <linearGradient id="armGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6FC3D9" />
+              <stop offset="100%" stop-color="#4BACC6" />
+            </linearGradient>
+            <radialGradient id="badgeGradient" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFD84D" />
+              <stop offset="100%" stop-color="#F5A800" />
+            </radialGradient>
+            <clipPath id="badgeClip">
+              <circle cx="200" cy="268" r="19" />
+            </clipPath>
+          </defs>
+
+          <!-- Shadow -->
+          <ellipse cx="200" cy="390" rx="95" ry="14" fill="#0F4C5C" opacity="0.15" />
+
+          <!-- Right arm — drawn first so the body's shoulder covers the seam -->
+          <path d="M240 260 Q296 270 298 312" stroke="url(#armGradient)" stroke-width="24" stroke-linecap="round" fill="none" />
+          <circle cx="298" cy="316" r="15" fill="#F2FBFD" />
+
+          <!-- Waving left arm -->
+          <g class="mascot__wave">
+            <path d="M160 260 Q100 232 88 182" stroke="url(#armGradient)" stroke-width="24" stroke-linecap="round" fill="none" />
+            <circle cx="88" cy="176" r="15" fill="#F2FBFD" />
+          </g>
+
+          <!-- Body -->
+          <path d="M148 232 C148 222 165 216 200 216 C235 216 252 222 252 232 L258 320 C258 345 232 358 200 358 C168 358 142 345 142 320 Z" fill="url(#bodyGradient)" />
+
+          <!-- Chest badge with company logo -->
+          <circle cx="200" cy="268" r="27" fill="#FFFFFF" />
+          <circle cx="192" cy="259" r="6" fill="#FFFFFF" opacity="0.7" />
+          <g clip-path="url(#badgeClip)">
+            <image href="${LOGO_SRC}" x="181" y="249" width="38" height="38" preserveAspectRatio="xMidYMid meet" />
+          </g>
+
+          <!-- Legs -->
+          <path d="M165 352 Q163 375 168 388" stroke="#123844" stroke-width="26" stroke-linecap="round" fill="none" />
+          <path d="M235 352 Q237 375 232 388" stroke="#123844" stroke-width="26" stroke-linecap="round" fill="none" />
+
+          <!-- Feet -->
+          <ellipse cx="168" cy="392" rx="18" ry="9" fill="#0B2E38" />
+          <ellipse cx="232" cy="392" rx="18" ry="9" fill="#0B2E38" />
+
+          <!-- Antenna -->
+          <line x1="200" y1="55" x2="200" y2="88" stroke="#227D96" stroke-width="5" stroke-linecap="round" />
+          <circle cx="200" cy="48" r="11" fill="url(#badgeGradient)" />
+          <circle cx="196" cy="44" r="3" fill="#FFF6D9" opacity="0.8" />
+
+          <!-- Head -->
+          <path d="M132 150 C132 110 160 88 200 88 C240 88 268 110 268 150 L268 178 C268 210 240 228 200 228 C160 228 132 210 132 178 Z" fill="url(#headGradient)" />
+
+          <!-- Ear-like side bumps -->
+          <circle cx="128" cy="140" r="16" fill="url(#headGradient)" />
+          <circle cx="272" cy="140" r="16" fill="url(#headGradient)" />
+
+          <!-- Face plate -->
+          <path d="M155 145 C155 128 175 118 200 118 C225 118 245 128 245 145 L245 168 C245 188 225 198 200 198 C175 198 155 188 155 168 Z" fill="#F2FBFD" />
+
+          <!-- Eyes -->
+          <circle cx="180" cy="158" r="10" fill="#123844" />
+          <circle cx="220" cy="158" r="10" fill="#123844" />
+          <circle cx="183" cy="154" r="3.2" fill="#FFFFFF" />
+          <circle cx="223" cy="154" r="3.2" fill="#FFFFFF" />
+
+          <!-- Soft smile -->
+          <path d="M180 176 Q200 191 220 176" stroke="#123844" stroke-width="4.5" stroke-linecap="round" fill="none" />
+
+          <!-- Cheeks -->
+          <ellipse cx="163" cy="172" rx="9" ry="6" fill="#FFC000" opacity="0.45" />
+          <ellipse cx="237" cy="172" rx="9" ry="6" fill="#FFC000" opacity="0.45" />
+        </svg>`;
+      }
+
+
+      function renderCTA() {
+        const cloudMarkup = clouds
+          .map(
+            (c, i) => `
+            <div class="cloud" style="${c.style}--o:${c.opacity};--delay:${
+              0.3 + c.delay
+            }s;--float-dur:${3 + i * 0.4}s;--float-delay:${1 + c.delay}s;">
+              <div class="cloud__inner">${cloudBadgeSvg()}</div>
+            </div>`
+          )
+          .join("");
+
+        return `
+          <section class="cta" data-cta>
+            <div class="cta__radial" aria-hidden="true"></div>
+            <div class="cta__glow" aria-hidden="true"></div>
+
+            <div class="cta__inner">
+              <div class="cta__text">
+                <h2 class="cta__title">Ready to Move Your Business Forward?</h2>
+                <p class="cta__copy">
+                  Book a free consultation and let&apos;s talk through what your
+                  Salesforce setup needs next.
+                </p>
+                <div class="cta__btn-wrap">
+                  <a class="btn-accent" href="${bookConsultationHref}" target="_blank" rel="noopener noreferrer">
+                    Book Free Consultation
+                    <span class="cta__arrow">${icon("arrow-right", 18)}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="cta__stage">
+                ${cloudMarkup}
+                <div class="bubble">
+                  Ready to transform your Salesforce?
+                  <span class="bubble__tail"></span>
+                </div>
+                <div class="mascot-wrap">${mascotSvg()}</div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+
+      function renderProductTabs() {
+        const buttons = topics
+          .map(
+            (t, i) => `
+            <button class="tab-btn${i === 0 ? " is-active" : ""}" data-tab="${t.slug}"
+                    role="tab" aria-selected="${i === 0}" style="--d:${(0.15 * i).toFixed(2)}s">
+              <span class="tab-btn__bar"></span>
+              <span class="tab-btn__arrow">&rarr;</span>
+              <span class="tab-btn__label">${esc(t.label)}</span>
+            </button>`
+          )
+          .join("");
+
+        return `
+          <section class="tabs-section">
+            <div class="container">
+              <div class="tabs-heading" data-reveal>
+                <span class="eyebrow eyebrow--center eyebrow--light">
+                  <span class="rule"></span>
+                  PRODUCT
+                </span>
+                <h2>Salesforce Custom Development By Certified Developers</h2>
+              </div>
+
+              <div class="tabs-layout">
+                <div class="tabs-sidebar" role="tablist" data-tabs>
+                  <div class="tabs-sidebar__indicator" data-tab-indicator></div>
+                  ${buttons}
+                </div>
+
+                <div class="tabs-panel" data-tab-panel></div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function initProductTabs(root) {
+        const sidebar = el("[data-tabs]", root);
+        if (!sidebar) return;
+
+        const indicator = el("[data-tab-indicator]", sidebar);
+        const panel = el("[data-tab-panel]", root);
+        const buttons = els(".tab-btn", sidebar);
+
+        /* Move the shared highlight behind the active button (framer's layoutId).
+           Position lives in a CSS var so the hover-lift can compose with it. */
+        function moveIndicator(btn) {
+          indicator.style.height = btn.offsetHeight + "px";
+          indicator.style.setProperty("--y", btn.offsetTop + "px");
+          indicator.classList.add("is-ready");
+        }
+
+        function syncIndicator() {
+          const active = el(".tab-btn.is-active", sidebar);
+          if (active) moveIndicator(active);
+        }
+
+        function renderPanel(topic) {
+          panel.innerHTML = `
+            <div class="panel-inner">
+              <div class="panel-shine"></div>
+              <div class="panel-icon">${icon(topic.icon, 28)}</div>
+              <h2 class="panel-title">${esc(topic.heading)}</h2>
+              <ul class="panel-points">
+                ${topic.points
+                  .map(
+                    (p, i) =>
+                      `<li style="animation-delay:${(0.06 * i).toFixed(2)}s"><span class="chev">&raquo;</span><span>${esc(p)}</span></li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>`;
+          refreshIcons();
+        }
+
+        function activate(slug) {
+          const topic = topics.find((t) => t.slug === slug) || topics[0];
+          buttons.forEach((b) => {
+            const on = b.dataset.tab === topic.slug;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+            if (on) moveIndicator(b);
+          });
+          renderPanel(topic);
+        }
+
+        /* Once the user actually clicks a tab, stop the scroll-reveal
+           toggle from hiding/showing the list — the user is now
+           interacting with it directly, so it should just stay put
+           through any further scrolling. */
+        function freezeTabsReveal() {
+          buttons.forEach((b) => b.classList.add("in-view"));
+          if (window.tabsRevealObserver) {
+            window.tabsRevealObserver.disconnect();
+            window.tabsRevealObserver = null;
+          }
+        }
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activate(btn.dataset.tab);
+            freezeTabsReveal();
+          });
+
+          /* Only the active button carries the highlight, so only its hover
+             should lift it. */
+          btn.addEventListener("mouseenter", () =>
+            sidebar.classList.toggle("is-lifting", btn.classList.contains("is-active"))
+          );
+          btn.addEventListener("mouseleave", () =>
+            sidebar.classList.remove("is-lifting")
+          );
+        });
+
+        activate(topics[0].slug);
+
+        const relayout = () => syncIndicator();
+
+        /* Fonts, images and breakpoint changes all shift the button offsets. */
+        requestAnimationFrame(relayout);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+        window.addEventListener("load", relayout);
+        window.addEventListener("resize", relayout);
+        if (window.ResizeObserver) new ResizeObserver(syncIndicator).observe(sidebar);
+      }
+
+      /* =================================================================
+         Scroll-linked zoom for the tabs panel (the right box).
+
+         Applies to the right content panel only; the tab list on the left is
+         left alone. proximity = 0 at the edge of the viewport, 1 when the panel's
+         centre is at the centre of the viewport. That drives a scale, a parallax
+         lift and the depth cues (shadow, glow, border) — no blur, no fade, so the
+         copy stays readable throughout.
+         ================================================================= */
+      function initPanelZoom() {
+        const panel = el("[data-tab-panel]"); // right box only — the list stays put
+        if (!panel) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        /* Tune the feel here */
+        const SCALE_MIN = 0.86; // furthest out — a real zoom, not a nudge
+        const SCALE_MAX = 1.05; // overshoots 1:1 at centre
+        const LIFT = 55; // px of parallax travel
+
+        let ticking = false;
+        const smooth = (t) => t * t * (3 - 2 * t); // smoothstep
+
+        function update() {
+          ticking = false;
+
+          const rect = panel.getBoundingClientRect();
+          const vh = window.innerHeight;
+
+          const boxCentre = rect.top + rect.height / 2;
+          const offset = boxCentre - vh / 2; // below centre = positive
+          const range = vh / 2 + rect.height / 2;
+
+          const eased = smooth(Math.max(0, 1 - Math.abs(offset) / range));
+          const direction = offset > 0 ? 1 : -1;
+
+          const scale = SCALE_MIN + (SCALE_MAX - SCALE_MIN) * eased;
+          const lift = direction * LIFT * (1 - eased);
+
+          panel.style.setProperty("--z", scale.toFixed(4));
+          panel.style.setProperty("--ty", lift.toFixed(2) + "px");
+          /* --p drives the depth cues (shadow, glow, border) in CSS */
+          panel.style.setProperty("--p", eased.toFixed(3));
+
+
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        update();
+      }
+
+      /* =================================================================
+         Scroll reveals (IntersectionObserver ≈ whileInView)
+         once=true: reveals a single time, then stops watching (default).
+         once=false: toggles in-view on and off as the element enters and
+         leaves — used where the exit animation matters too.
+         ================================================================= */
+      function reveal(targets, amount, once = true) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const inView = entry.intersectionRatio >= amount;
+              if (inView) {
+                entry.target.classList.add("in-view");
+                if (once) io.unobserve(entry.target);
+              } else if (!once) {
+                entry.target.classList.remove("in-view");
+              }
+            });
+          },
+          { threshold: [amount] }
+        );
+        targets.forEach((t) => io.observe(t));
+        return io;
+      }
+
+      /* Tab list reveal, with the stagger reversed on exit: scrolling down,
+         tabs enter top-to-bottom; scrolling back up, the LAST tab is the
+         first to retreat (right-to-left), cascading back up through the
+         list — the mirror image of how they came in. */
+      function revealTabsReversible(targets, amount, step) {
+        const n = targets.length;
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const i = targets.indexOf(entry.target);
+              const inView = entry.intersectionRatio >= amount;
+              if (inView) {
+                entry.target.style.setProperty("--d", (i * step).toFixed(2) + "s");
+                entry.target.classList.add("in-view");
+              } else {
+                entry.target.style.setProperty(
+                  "--d",
+                  ((n - 1 - i) * step).toFixed(2) + "s"
+                );
+                entry.target.classList.remove("in-view");
+              }
+            });
+          },
+          { threshold: [amount] }
+        );
+        targets.forEach((t) => io.observe(t));
+        return io;
+      }
+
+      /* =================================================================
+         Boot
+         ================================================================= */
+      document.addEventListener("DOMContentLoaded", () => {
+        const footer = el("[data-site-footer]");
+        const tabsSlot = el("[data-tabs-slot]");
+        const ctaSlot = el("[data-cta-slot]");
+
+        footer.innerHTML = renderFooter();
+        tabsSlot.innerHTML = renderProductTabs();
+        ctaSlot.innerHTML = renderCTA();
+        renderHero();
+        renderProducts();
+
+        refreshIcons();
+        initProductTabs(tabsSlot);
+
+        el("[data-year]").textContent = new Date().getFullYear();
+
+        initPanelZoom(); // right box zooms in/out with scroll
+
+        reveal(els("[data-products-grid]"), 0.15, false); // cards slide in from left, retreat left on exit
+        reveal(els("[data-reveal]"), 0.4); // CTA banner + tabs heading
+        reveal(els("[data-cta]"), 0.35); // mascot CTA sequence
+        window.tabsRevealObserver = revealTabsReversible(els(".tab-btn"), 0.3, 0.15); // tabs cascade in top-to-bottom on scroll down; last tab retreats first, right-to-left, on scroll up — frozen once user clicks a tab
+      });
+    </script>
+  </body>
+</html>
